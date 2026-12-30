@@ -1,173 +1,821 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrimMC.pl | Przerwa Techniczna</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maciej Tryba + Katarzyna Bednarek • Strefa Naszej Miłości</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        roseGold: {
+                            400: '#e0a9a3',
+                            500: '#c5837c',
+                            600: '#a66761',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        handwriting: ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #07070a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        #cursor-light {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(197, 131, 124, 0.18) 0%, rgba(197, 131, 124, 0.05) 40%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+            z-index: 50;
+        }
 
-<style>
-:root {
-    --primary: #ff9d00;
-    --discord: #5865F2;
-}
+        .glass-panel {
+            background: rgba(18, 18, 24, 0.75);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(197, 131, 124, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
 
-body {
-    margin:0;
-    font-family:'Plus Jakarta Sans', sans-serif;
-    background:#050505;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    text-align:center;
-}
+        .iphone-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .iphone-btn:hover {
+            background: rgba(197, 131, 124, 0.15);
+            border-color: rgba(197, 131, 124, 0.4);
+        }
+        .iphone-btn:active, .iphone-btn.pressed {
+            background: rgba(197, 131, 124, 0.35) !important;
+            transform: scale(0.92);
+        }
 
-/* GLOW BACKGROUND */
-body::before {
-    content:"";
-    position:fixed;
-    width:100%;
-    height:100%;
-    background: radial-gradient(circle at center, rgba(255,157,0,0.15), transparent 60%);
-    z-index:-1;
-}
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .floating-rose {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
 
-/* CONTAINER */
-.container {
-    max-width:600px;
-}
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(197,131,124,0.4)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(197,131,124,0.8)); }
+        }
+        .pulse-heart {
+            animation: heartPulse 3s ease-in-out infinite;
+        }
 
-/* LOGO */
-.logo {
-    width:180px;
-    margin-bottom:20px;
-    animation: float 6s infinite ease-in-out, glow 2s infinite alternate;
-}
+        .letter-paper {
+            background: linear-gradient(to bottom, #fdfbf7 0%, #f4ebd9 100%);
+            color: #2c2523;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            font-family: 'Playfair Display', serif;
+        }
 
-@keyframes float {
-    50% { transform: translateY(-10px); }
-}
-
-@keyframes glow {
-    from { filter: drop-shadow(0 0 10px rgba(255,157,0,0.3)); }
-    to { filter: drop-shadow(0 0 40px rgba(255,157,0,0.8)); }
-}
-
-/* TITLE */
-h1 {
-    font-size:3rem;
-    margin:10px 0;
-    background: linear-gradient(to right,#fff,#ff9d00);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-
-/* COUNTDOWN */
-.countdown {
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin:30px 0;
-}
-
-.box {
-    background: rgba(255,255,255,0.05);
-    padding:20px;
-    border-radius:15px;
-    min-width:80px;
-}
-
-.box h2 {
-    margin:0;
-    font-size:2rem;
-}
-
-.box span {
-    font-size:0.8rem;
-    color:#aaa;
-}
-
-/* BUTTON */
-.discord-btn {
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:15px 30px;
-    border-radius:100px;
-    background: var(--discord);
-    color:#fff;
-    text-decoration:none;
-    font-weight:700;
-    transition:0.3s;
-}
-
-.discord-btn:hover {
-    transform: scale(1.08);
-    box-shadow:0 0 25px rgba(88,101,242,0.7);
-}
-</style>
+        /* Custom scrollbar for admin panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(197, 131, 124, 0.4);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(197, 131, 124, 0.7);
+        }
+    </style>
 </head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#c5837c] selection:text-white relative">
 
-<body>
+    <div id="cursor-light"></div>
 
-<div class="container">
-
-<img src="watermarked_img_16733567260916648997.png" class="logo">
-
-<h1>PRZERWA TECHNICZNA</h1>
-<p style="color:#aaa;">Wracamy już wkrótce...</p>
-
-<div class="countdown">
-    <div class="box">
-        <h2 id="days">0</h2>
-        <span>Dni</span>
+    <!-- Background lighting effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-rose-950/30 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-amber-950/20 rounded-full blur-[120px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[500px] h-[500px] bg-rose-900/20 rounded-full blur-[120px]"></div>
     </div>
-    <div class="box">
-        <h2 id="hours">0</h2>
-        <span>Godziny</span>
+
+    <!-- Top Navigation Header -->
+    <header class="w-full py-6 px-6 text-center z-40 relative border-b border-[#c5837c]/10 bg-[#07070a]/80 backdrop-blur-md">
+        
+        <!-- PRZYCISK ADMINA (ZĘBATKA) -->
+        <button onclick="openAdminModal()" class="absolute right-6 top-1/2 -translate-y-1/2 p-2 rounded-full text-stone-600 hover:text-[#e0a9a3] hover:bg-stone-900/50 transition-all cursor-pointer opacity-40 hover:opacity-100" title="Panel Administratora">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+        </button>
+
+        <div class="inline-flex items-center gap-3 cursor-pointer group" onclick="returnToLock()">
+            <span class="text-[#e0a9a3] text-2xl floating-rose">🌹</span>
+            <h1 class="font-serif text-2xl md:text-3xl tracking-wider text-stone-100 font-medium group-hover:text-[#e0a9a3] transition-colors">
+                Maciej Tryba <span class="text-[#e0a9a3] font-light mx-1.5">+</span> Katarzyna Bednarek
+            </h1>
+            <span class="text-[#e0a9a3] text-2xl floating-rose" style="animation-delay: 2.5s;">✨</span>
+        </div>
+        <p class="text-xs text-stone-400 tracking-[0.25em] uppercase mt-1 font-light">Strefa Naszej Miłości</p>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 z-10 relative my-8">
+
+        <!-- iPhone PIN Lock Screen -->
+        <div id="lock-screen" class="w-full max-w-sm glass-panel p-8 rounded-[2.5rem] shadow-2xl text-center transition-all duration-500">
+            <div class="mb-6">
+                <div class="w-16 h-16 mx-auto rounded-full bg-[#c5837c]/10 border border-[#c5837c]/30 flex items-center justify-center text-[#e0a9a3] mb-3 pulse-heart shadow-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <h2 class="font-serif text-2xl font-medium text-stone-100">Wprowadź kod PIN</h2>
+                <p class="text-xs text-stone-400 mt-1">Kod dostępu do naszej strefy (Wskazówka: 1234)</p>
+            </div>
+
+            <!-- PIN dots -->
+            <div class="flex justify-center items-center gap-4 mb-8">
+                <div id="dot-0" class="w-3.5 h-3.5 rounded-full border border-[#e0a9a3]/60 transition-all duration-300"></div>
+                <div id="dot-1" class="w-3.5 h-3.5 rounded-full border border-[#e0a9a3]/60 transition-all duration-300"></div>
+                <div id="dot-2" class="w-3.5 h-3.5 rounded-full border border-[#e0a9a3]/60 transition-all duration-300"></div>
+                <div id="dot-3" class="w-3.5 h-3.5 rounded-full border border-[#e0a9a3]/60 transition-all duration-300"></div>
+            </div>
+
+            <!-- Error message -->
+            <div id="pin-error" class="text-rose-400 text-xs mb-4 h-4 opacity-0 transition-opacity duration-300 font-medium">
+                Nieprawidłowy kod. Spróbuj ponownie (1234)
+            </div>
+
+            <!-- Keypad -->
+            <div class="grid grid-cols-3 gap-4 max-w-[270px] mx-auto">
+                <button onclick="pressKey('1', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">1</span>
+                </button>
+                <button onclick="pressKey('2', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">2</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">ABC</span>
+                </button>
+                <button onclick="pressKey('3', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">3</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">DEF</span>
+                </button>
+
+                <button onclick="pressKey('4', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">4</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">GHI</span>
+                </button>
+                <button onclick="pressKey('5', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">5</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">JKL</span>
+                </button>
+                <button onclick="pressKey('6', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">6</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">MNO</span>
+                </button>
+
+                <button onclick="pressKey('7', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">7</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">PQRS</span>
+                </button>
+                <button onclick="pressKey('8', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">8</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">TUV</span>
+                </button>
+                <button onclick="pressKey('9', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">9</span>
+                    <span class="text-[9px] tracking-widest text-stone-400 uppercase -mt-1">WXYZ</span>
+                </button>
+
+                <div></div>
+                <button onclick="pressKey('0', event)" class="iphone-btn w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center cursor-pointer mx-auto shadow-md">
+                    <span class="text-2xl font-medium text-stone-100">0</span>
+                </button>
+                <button onclick="deleteKey()" class="w-[72px] h-[72px] rounded-full flex items-center justify-center cursor-pointer mx-auto text-stone-400 hover:text-stone-100 transition-colors text-xs font-medium uppercase tracking-wider">
+                    Usuń
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Love Content (Unlocked after PIN 1234) -->
+        <div id="love-content" class="hidden w-full max-w-4xl space-y-10 opacity-0 transition-all duration-700 transform translate-y-6">
+            
+            <!-- Hero Section -->
+            <div class="glass-panel p-8 md:p-14 rounded-[2.5rem] text-center relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-20 -top-20 text-[#c5837c]/10 text-[12rem] font-serif select-none pointer-events-none">M&amp;K</div>
+                <span class="inline-block py-1.5 px-5 rounded-full bg-[#c5837c]/10 text-[#e0a9a3] text-xs tracking-[0.2em] uppercase mb-5 border border-[#c5837c]/20 font-semibold shadow-inner">Nasza Przestrzeń Miłości</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-stone-100 mb-6 tracking-wide">Maciej Tryba &amp; Katarzyna Bednarek</h2>
+                <p class="text-stone-300 max-w-xl mx-auto font-light leading-relaxed mb-10 text-base md:text-lg">
+                    Nasza historia rozpoczęła się 18 grudnia 2026 roku. Każda chwila spędzona razem to najpiękniejszy rozdział, jaki mogliśmy napisać.
+                </p>
+
+                <!-- Counters & Dates -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-xl mx-auto pt-8 border-t border-[#c5837c]/15">
+                    <div class="bg-black/40 p-5 rounded-2xl border border-[#c5837c]/10 hover:border-[#e0a9a3]/40 transition-colors">
+                        <span id="days-count" class="block font-serif text-3xl md:text-4xl text-[#e0a9a3] font-bold mb-1">0</span>
+                        <span class="text-xs text-stone-400 uppercase tracking-widest font-medium">Dni od poznania</span>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded-2xl border border-[#c5837c]/10 hover:border-[#e0a9a3]/40 transition-colors">
+                        <span class="block font-serif text-3xl md:text-4xl text-[#e0a9a3] font-bold mb-1">18.12</span>
+                        <span class="text-xs text-stone-400 uppercase tracking-widest font-medium">Data Poznania</span>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded-2xl border border-[#c5837c]/10 hover:border-[#e0a9a3]/40 transition-colors">
+                        <span class="block font-serif text-3xl md:text-4xl text-[#e0a9a3] font-bold mb-1">18.01</span>
+                        <span class="text-xs text-stone-400 uppercase tracking-widest font-medium">Pierwszy miesiąc od poznania</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPECIAL SECTION: List od Macieja dla Kasi -->
+            <div class="glass-panel p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden">
+                <div class="text-center mb-8">
+                    <span class="text-[#e0a9a3] text-xs uppercase tracking-[0.25em] font-semibold">Wiadomość prosto z serca</span>
+                    <h3 class="font-serif text-2xl md:text-3xl font-medium text-stone-100 mt-1">List od Macieja dla Kasi</h3>
+                    <p class="text-stone-400 text-xs tracking-wider mt-1">Kliknij pieczęć na kopercie, aby przeczytać list</p>
+                </div>
+
+                <!-- Envelope Container -->
+                <div class="max-w-xl mx-auto">
+                    <!-- Closed Envelope View -->
+                    <div id="envelope-closed" class="bg-gradient-to-br from-stone-900 to-[#181515] border border-[#c5837c]/30 rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 hover:border-[#e0a9a3] hover:shadow-[0_10px_30px_rgba(197,131,124,0.2)] group" onclick="openLetter()">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-[#c5837c]/20 border border-[#c5837c]/50 flex items-center justify-center text-[#e0a9a3] mb-4 group-hover:scale-110 transition-transform shadow-xl">
+                            <span class="text-3xl">💌</span>
+                        </div>
+                        <h4 class="font-serif text-xl text-stone-100 font-medium mb-1">Dla mojej kochanej Kasi</h4>
+                        <p class="text-xs text-[#e0a9a3] tracking-widest uppercase font-medium">Kliknij, aby otworzyć kopertę</p>
+                    </div>
+
+                    <!-- Open Letter View (Initially Hidden) -->
+                    <div id="envelope-open" class="hidden transition-all duration-500">
+                        <div class="letter-paper p-8 md:p-12 rounded-3xl relative">
+                            <div class="absolute top-4 right-6 text-stone-400 text-xs font-sans">18.12.2026</div>
+                            <h4 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-6 border-b border-stone-300/60 pb-4">Moja kochana Kasiu,</h4>
+                            
+                            <div class="space-y-4 text-stone-800 text-base md:text-lg font-light leading-relaxed">
+                                <p>
+                                    Kiedy nasze drogi skrzyżowały się po raz pierwszy 18 grudnia, nie wiedziałem jeszcze, ile pięknych chwil może być przed nami. Chcę poznawać Cię coraz lepiej, słuchać Twoich historii i cieszyć się nawet najzwyklejszymi momentami.
+                                </p>
+                                <p>
+                                    Nie potrzebujemy idealnej historii. Wystarczy, że będziemy pisać własną, krok po kroku, bez pośpiechu, z uśmiechem i wzajemną troską.
+                                </p>
+                                <p>
+                                    Dziękuję Ci za każdą sekundę, za Twój śmiech i za to, że po prostu jesteś. Kocham Cię dziś mocniej niż wczoraj, a mniej niż jutro.
+                                </p>
+                            </div>
+
+                            <div class="mt-8 pt-6 border-t border-stone-300/60 flex justify-between items-center">
+                                <span class="font-['Great_Vibes'] text-3xl md:text-4xl text-rose-800">Twój Maciej</span>
+                                <button onclick="closeLetter()" class="px-5 py-2 bg-stone-900 text-stone-200 text-xs rounded-xl hover:bg-stone-800 transition-colors cursor-pointer font-sans shadow-md">
+                                    🔒 Zamknij list
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="glass-panel p-8 md:p-12 rounded-[2.5rem]">
+                <div class="text-center mb-10">
+                    <h3 class="font-serif text-2xl md:text-3xl font-medium text-stone-100">Nasza Oś Czasu</h3>
+                    <p class="text-stone-400 text-xs tracking-wider mt-1">Najważniejsze momenty, które nas połączyły</p>
+                </div>
+
+                <div id="timeline-container" class="relative border-l border-[#c5837c]/30 ml-4 md:ml-32 space-y-12">
+                    <!-- Wpisy generowane przez JS -->
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div class="glass-panel p-8 md:p-10 rounded-[2.5rem]">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-medium text-stone-100">Nasza Galeria</h3>
+                        <p class="text-stone-400 text-xs tracking-wider mt-1">Wybrane kadry z naszych najpiękniejszych chwil</p>
+                    </div>
+                    <span class="px-4 py-1.5 rounded-full bg-[#c5837c]/10 text-[#e0a9a3] text-xs font-medium border border-[#c5837c]/20">Wspomnienia</span>
+                </div>
+                <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Zdjęcia generowane przez JS -->
+                </div>
+            </div>
+
+            <section class="glass-panel p-8 md:p-12 rounded-[2.5rem] text-center"><h3 class="font-serif text-3xl mb-5">Małe rzeczy, wielkie wspomnienia</h3><div class="grid md:grid-cols-3 gap-4"><div class="bg-black/30 rounded-2xl p-6">☕<h4 class="mt-3 font-semibold">Kawa we dwoje</h4><p class="text-stone-400 text-sm mt-2">Czas tylko dla nas.</p></div><div class="bg-black/30 rounded-2xl p-6">🌙<h4 class="mt-3 font-semibold">Spacer pod gwiazdami</h4><p class="text-stone-400 text-sm mt-2">Bez pośpiechu i bez planu.</p></div><div class="bg-black/30 rounded-2xl p-6">🗺️<h4 class="mt-3 font-semibold">Wspólna podróż</h4><p class="text-stone-400 text-sm mt-2">Odkrywanie nowych miejsc razem.</p></div></div><p class="text-stone-400 mt-6 text-sm">Nasza lista pomysłów na przyszłość.</p></section>
+<section class="glass-panel p-8 rounded-[2.5rem] text-center"><p class="text-[#e0a9a3] text-xs uppercase tracking-widest mb-4">Od 18.12.2026</p><h3 class="font-serif text-3xl mb-4">Każda chwila ma znaczenie</h3><p id="live-counter" class="text-xl text-[#e0a9a3]" aria-live="off"></p><p class="text-stone-400 mt-5">Niech każdy kolejny dzień dopisuje coś pięknego do naszej historii.</p></section>
+<!-- Return button -->
+            <div class="text-center pt-4">
+                <button onclick="returnToLock()" class="px-8 py-3.5 bg-stone-900 hover:bg-stone-800 text-stone-300 border border-[#c5837c]/20 rounded-2xl transition-all cursor-pointer text-sm font-medium shadow-xl hover:border-[#e0a9a3]">
+                    🔒 Zablokuj stronę (Powrót do PIN-u)
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 text-center text-xs text-stone-500 border-t border-[#c5837c]/10 bg-[#07070a]/80 z-20">
+        <p>Stworzone z miłością dla <span class="text-[#e0a9a3] font-medium">Maciej Tryba + Katarzyna Bednarek</span> &copy; 2026</p>
+    </footer>
+
+    <!-- ================= ADMIN PANEL MODAL ================= -->
+    <div id="admin-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-stone-900 border border-[#c5837c]/30 rounded-[2rem] shadow-2xl w-full max-w-lg overflow-hidden transform scale-95 transition-transform duration-300">
+            
+            <!-- Admin Login -->
+            <div id="admin-login" class="p-8 text-center">
+                <div class="w-16 h-16 mx-auto rounded-full bg-[#c5837c]/20 flex items-center justify-center text-3xl mb-4 border border-[#c5837c]/40">🔐</div>
+                <h3 class="font-serif text-2xl text-stone-100 mb-2">Panel Administratora</h3>
+                <p class="text-stone-400 text-xs mb-6">Podaj hasło, aby edytować strefę</p>
+                
+                <input type="password" id="admin-password" placeholder="Hasło..." class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-3 text-center text-stone-100 focus:outline-none focus:border-[#e0a9a3] mb-4 transition-colors">
+                
+                <div id="admin-error" class="text-rose-400 text-xs mb-4 hidden">Błędne hasło! Spróbuj ponownie.</div>
+                
+                <div class="flex gap-3">
+                    <button onclick="closeAdminModal()" class="flex-1 py-3 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-xl transition-colors text-sm font-medium cursor-pointer">Anuluj</button>
+                    <button onclick="loginAdmin()" class="flex-1 py-3 bg-[#c5837c] hover:bg-[#e0a9a3] text-stone-950 rounded-xl transition-colors text-sm font-bold cursor-pointer shadow-lg">Zaloguj</button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="hidden p-6 md:p-8 max-h-[90vh] overflow-y-auto custom-scrollbar">
+                <div class="flex justify-between items-center mb-6 border-b border-[#c5837c]/20 pb-4">
+                    <h3 class="font-serif text-xl text-stone-100">Zarządzanie Treścią</h3>
+                    <button onclick="closeAdminModal()" class="text-stone-400 hover:text-rose-400 text-2xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <!-- SEKCJA: OŚ CZASU -->
+                <div class="mb-8 bg-black/20 p-5 rounded-2xl border border-[#c5837c]/10">
+                    <h4 class="font-medium text-[#e0a9a3] mb-4 text-sm uppercase tracking-wider" id="tl-form-title">Dodaj do Osi Czasu</h4>
+                    <input type="hidden" id="edit-tl-index" value="-1">
+                    
+                    <div class="space-y-3">
+                        <input type="text" id="new-tl-date" placeholder="Data (np. 15.09.2026)" class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-[#e0a9a3]">
+                        <input type="text" id="new-tl-emoji" placeholder="Emoji (np. 💖)" class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-[#e0a9a3]">
+                        <input type="text" id="new-tl-title" placeholder="Tytuł wydarzenia" class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-[#e0a9a3]">
+                        <textarea id="new-tl-desc" placeholder="Krótki opis..." rows="2" class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-[#e0a9a3]"></textarea>
+                        
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="saveTimelineItem()" id="tl-save-btn" class="flex-1 py-3 bg-[#c5837c] hover:bg-[#e0a9a3] text-stone-950 font-bold rounded-xl transition-colors text-sm shadow-md cursor-pointer">Dodaj wydarzenie</button>
+                            <button onclick="cancelEditTimeline()" id="tl-cancel-btn" class="hidden px-4 py-3 bg-stone-700 hover:bg-stone-600 text-stone-200 font-bold rounded-xl transition-colors text-sm shadow-md cursor-pointer">Anuluj</button>
+                        </div>
+                    </div>
+
+                    <!-- Lista obecnych wpisów na osi czasu -->
+                    <div class="mt-6 border-t border-[#c5837c]/20 pt-4">
+                        <h5 class="text-xs text-stone-400 uppercase tracking-wider mb-3">Obecne wpisy na osi:</h5>
+                        <div id="admin-timeline-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- SEKCJA: GALERIA -->
+                <div class="mb-8 bg-black/20 p-5 rounded-2xl border border-[#c5837c]/10">
+                    <h4 class="font-medium text-[#e0a9a3] mb-4 text-sm uppercase tracking-wider">Dodaj zdjęcie do Galerii</h4>
+                    <div class="space-y-3">
+                        <input type="text" id="new-img-url" placeholder="Wklej bezpośredni link (np. https://i.imgur.com/....jpg)" class="w-full bg-black/40 border border-[#c5837c]/30 rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-[#e0a9a3]">
+                        <button onclick="addGalleryImage()" class="w-full py-3 bg-[#c5837c] hover:bg-[#e0a9a3] text-stone-950 font-bold rounded-xl transition-colors text-sm shadow-md cursor-pointer mt-2">Dodaj zdjęcie</button>
+                    </div>
+
+                    <!-- Lista obecnych zdjęć -->
+                    <div class="mt-6 border-t border-[#c5837c]/20 pt-4">
+                        <h5 class="text-xs text-stone-400 uppercase tracking-wider mb-3">Obecne zdjęcia:</h5>
+                        <div id="admin-gallery-list" class="grid grid-cols-3 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="bg-rose-950/30 p-5 rounded-2xl border border-rose-900/50">
+                    <h4 class="font-medium text-rose-400 mb-2 text-sm uppercase tracking-wider">Strefa zagrożenia</h4>
+                    <p class="text-stone-400 text-xs mb-3">Reset przywróci domyślne, początkowe wpisy i zdjęcia.</p>
+                    <button onclick="resetContent()" class="w-full py-2.5 bg-rose-900/50 hover:bg-rose-800 text-rose-200 border border-rose-700/50 rounded-xl transition-colors text-xs font-bold shadow-md cursor-pointer">Resetuj całą treść</button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="box">
-        <h2 id="minutes">0</h2>
-        <span>Minuty</span>
-    </div>
-    <div class="box">
-        <h2 id="seconds">0</h2>
-        <span>Sekundy</span>
-    </div>
-</div>
 
-<a href="https://discord.gg/cfUxnMT9ua" target="_blank" class="discord-btn">
-<i class="fa-brands fa-discord"></i> Dołącz na Discord
-</a>
+    <script>
+        // Mouse glow light effect
+        const cursorLight = document.getElementById('cursor-light');
+        document.addEventListener('mousemove', (e) => {
+            cursorLight.style.left = e.clientX + 'px';
+            cursorLight.style.top = e.clientY + 'px';
+        });
 
-</div>
+        // ================= DEFAULT DATA =================
+        const defaultTimeline = [
+            {
+                date: '18.12.2026',
+                emoji: '✨',
+                title: 'Dzień, w którym się poznaliśmy',
+                desc: 'Data, od której wszystko się zaczęło. Spotkanie, które odmieniło nasz świat i sprawiło, że nasze drogi splotły się na zawsze.'
+            },
+            { date: 'Przed nami', emoji: '🌹', title: 'Kolejne rozdziały', desc: 'Miejsce na nasze przyszłe spotkania, wspólne wyjazdy i małe chwile, które warto zapamiętać.' }
+        ];
 
-<script>
-// DATA DO 5 MAJA (możesz zmienić godzinę)
-const targetDate = new Date("May 5, 2026 18:00:00").getTime();
+        const defaultGallery = [];
 
-function updateCountdown(){
-    const now = new Date().getTime();
-    const diff = targetDate - now;
+        // ================= STATE =================
+        let timelineData = [];
+        let galleryData = [];
 
-    const d = Math.floor(diff / (1000*60*60*24));
-    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
-    const s = Math.floor((diff % (1000*60)) / 1000);
+        // ================= INITIALIZATION =================
+        function loadData() {
+            const storedTl = localStorage.getItem('mk_timeline');
+            const storedGal = localStorage.getItem('mk_gallery');
 
-    document.getElementById("days").innerText = d;
-    document.getElementById("hours").innerText = h;
-    document.getElementById("minutes").innerText = m;
-    document.getElementById("seconds").innerText = s;
-}
+            if (storedTl) {
+                timelineData = JSON.parse(storedTl);
+            } else {
+                timelineData = [...defaultTimeline];
+                localStorage.setItem('mk_timeline', JSON.stringify(timelineData));
+            }
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
-</script>
+            if (storedGal) {
+                galleryData = JSON.parse(storedGal);
+            } else {
+                galleryData = [...defaultGallery];
+                localStorage.setItem('mk_gallery', JSON.stringify(galleryData));
+            }
 
+            renderMainPage();
+            renderAdminLists(); // Odśwież listy w panelu admina
+        }
+
+        function renderMainPage() {
+            // Render Timeline na stronie głównej
+            const tlContainer = document.getElementById('timeline-container');
+            tlContainer.innerHTML = '';
+            timelineData.forEach((item) => {
+                tlContainer.innerHTML += `
+                    <div class="relative pl-8 md:pl-12 group">
+                        <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-stone-950 border-2 border-[#e0a9a3] flex items-center justify-center text-[#e0a9a3] text-xs shadow-lg">${item.emoji || '❤️'}</div>
+                        <div class="absolute -left-36 top-1.5 hidden md:block text-right w-24">
+                            <span class="text-[#e0a9a3] font-serif font-bold text-sm">${item.date}</span>
+                        </div>
+                        <div class="bg-black/30 border border-[#c5837c]/15 p-6 rounded-2xl hover:border-[#e0a9a3]/40 transition-all">
+                            <span class="md:hidden inline-block text-[#e0a9a3] font-serif font-bold text-xs mb-2">${item.date}</span>
+                            <h4 class="font-serif text-xl font-medium text-stone-100 mb-2">${item.title}</h4>
+                            <p class="text-stone-400 text-sm font-light leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render Gallery na stronie głównej
+            const galContainer = document.getElementById('gallery-container');
+            galContainer.innerHTML = galleryData.length ? '' : '<div class="col-span-full text-center py-10 text-stone-400">📷 Tu pojawią się nasze wspólne zdjęcia. Najpiękniejsze kadry jeszcze przed nami.</div>';
+            galleryData.forEach((url, index) => {
+                galContainer.innerHTML += `
+                    <div class="h-64 rounded-2xl overflow-hidden relative group shadow-xl border border-[#c5837c]/20">
+                        <img src="${url}" alt="Wspomnienie ${index + 1}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://placehold.co/400x400/181824/e0a9a3?text=Brak+Zdjecia'">
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminLists() {
+            // Render lista osi czasu w panelu admina
+            const adminTlList = document.getElementById('admin-timeline-list');
+            adminTlList.innerHTML = '';
+            timelineData.forEach((item, index) => {
+                adminTlList.innerHTML += `
+                    <div class="flex items-center justify-between bg-black/40 p-3 rounded-lg border border-[#c5837c]/10">
+                        <div class="text-sm text-stone-200 overflow-hidden text-ellipsis whitespace-nowrap w-2/3">
+                            <span class="text-[#e0a9a3] mr-2">${item.date}</span>
+                            ${item.title}
+                        </div>
+                        <div class="flex gap-2 shrink-0">
+                            <button onclick="editTimelineItem(${index})" class="text-blue-400 hover:text-blue-300 p-1 cursor-pointer" title="Edytuj">✏️</button>
+                            <button onclick="deleteTimelineItem(${index})" class="text-rose-400 hover:text-rose-300 p-1 cursor-pointer" title="Usuń">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render lista galerii w panelu admina
+            const adminGalList = document.getElementById('admin-gallery-list');
+            adminGalList.innerHTML = '';
+            galleryData.forEach((url, index) => {
+                adminGalList.innerHTML += `
+                    <div class="relative aspect-square rounded-lg overflow-hidden border border-[#c5837c]/20 group">
+                        <img src="${url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/181824/e0a9a3?text=X'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <button onclick="deleteGalleryImage(${index})" class="text-rose-400 hover:text-white bg-black/50 p-2 rounded-full cursor-pointer transition-colors" title="Usuń zdjęcie">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ================= PIN LOGIC =================
+        let enteredPin = '';
+        const correctPin = '1234';
+
+        function pressKey(digit, event) {
+            if (enteredPin.length < 4) {
+                enteredPin += digit;
+                updateDots();
+                
+                if (event) {
+                    event.currentTarget.classList.add('pressed');
+                    setTimeout(() => {
+                        event.currentTarget.classList.remove('pressed');
+                    }, 150);
+                }
+
+                if (enteredPin.length === 4) {
+                    setTimeout(verifyPin, 250);
+                }
+            }
+        }
+
+        function deleteKey() {
+            if (enteredPin.length > 0) {
+                enteredPin = enteredPin.slice(0, -1);
+                updateDots();
+                hideError();
+            }
+        }
+
+        function updateDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i < enteredPin.length) {
+                    dot.classList.add('bg-[#e0a9a3]', 'border-[#e0a9a3]', 'scale-125', 'shadow-[0_0_10px_rgba(224,169,163,0.8)]');
+                } else {
+                    dot.classList.remove('bg-[#e0a9a3]', 'border-[#e0a9a3]', 'scale-125', 'shadow-[0_0_10px_rgba(224,169,163,0.8)]');
+                }
+            }
+        }
+
+        function verifyPin() {
+            if (enteredPin === correctPin) {
+                const lockScreen = document.getElementById('lock-screen');
+                const loveContent = document.getElementById('love-content');
+
+                lockScreen.style.opacity = '0';
+                lockScreen.style.transform = 'scale(0.92)';
+                
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    loveContent.classList.remove('hidden');
+                    setTimeout(() => {
+                        loveContent.classList.remove('opacity-0', 'translate-y-6');
+                    }, 50);
+                }, 400);
+
+                calculateDays();
+            } else {
+                showError();
+                shakeLockScreen();
+                setTimeout(() => {
+                    enteredPin = '';
+                    updateDots();
+                }, 400);
+            }
+        }
+
+        function showError() {
+            const errorEl = document.getElementById('pin-error');
+            errorEl.style.opacity = '1';
+        }
+
+        function hideError() {
+            const errorEl = document.getElementById('pin-error');
+            errorEl.style.opacity = '0';
+        }
+
+        function shakeLockScreen() {
+            const screen = document.getElementById('lock-screen');
+            screen.classList.add('animate-pulse');
+            screen.style.transform = 'translateX(8px)';
+            setTimeout(() => { screen.style.transform = 'translateX(-8px)'; }, 100);
+            setTimeout(() => { screen.style.transform = 'translateX(6px)'; }, 200);
+            setTimeout(() => { screen.style.transform = 'translateX(0)'; screen.classList.remove('animate-pulse'); }, 300);
+        }
+
+        function returnToLock() {
+            enteredPin = '';
+            updateDots();
+            hideError();
+
+            const lockScreen = document.getElementById('lock-screen');
+            const loveContent = document.getElementById('love-content');
+
+            loveContent.classList.add('opacity-0', 'translate-y-6');
+            
+            setTimeout(() => {
+                loveContent.classList.add('hidden');
+                lockScreen.classList.remove('hidden');
+                lockScreen.style.opacity = '1';
+                lockScreen.style.transform = 'scale(1)';
+            }, 400);
+        }
+
+        function calculateDays() {
+            const startDate = new Date(2026, 11, 18);
+            const today = new Date();
+            const diffTime = today - startDate;
+            const diffDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+            document.getElementById('days-count').innerText = diffDays;
+        }
+
+        // Letter Open / Close logic
+        function openLetter() {
+            document.getElementById('envelope-closed').classList.add('hidden');
+            const openView = document.getElementById('envelope-open');
+            openView.classList.remove('hidden');
+        }
+
+        function closeLetter() {
+            document.getElementById('envelope-open').classList.add('hidden');
+            document.getElementById('envelope-closed').classList.remove('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') {
+                if (!document.getElementById('lock-screen').classList.contains('hidden')) {
+                    pressKey(e.key, null);
+                }
+            } else if (e.key === 'Backspace') {
+                if (!document.getElementById('lock-screen').classList.contains('hidden')) {
+                    deleteKey();
+                }
+            }
+        });
+
+        // ================= ADMIN PANEL LOGIC =================
+        const ADMIN_PASSWORD = "maciej123";
+
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            
+            document.getElementById('admin-login').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-password').value = '';
+            document.getElementById('admin-error').classList.add('hidden');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                cancelEditTimeline(); // Reset formularza przy zamykaniu
+            }, 300);
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('admin-password').value;
+            if (pass === ADMIN_PASSWORD) {
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminLists(); // Załaduj listy przy logowaniu
+            } else {
+                document.getElementById('admin-error').classList.remove('hidden');
+            }
+        }
+
+        // --- LOGIKA OSI CZASU ---
+        function saveTimelineItem() {
+            const date = document.getElementById('new-tl-date').value;
+            const emoji = document.getElementById('new-tl-emoji').value || '❤️';
+            const title = document.getElementById('new-tl-title').value;
+            const desc = document.getElementById('new-tl-desc').value;
+            const editIndex = parseInt(document.getElementById('edit-tl-index').value);
+
+            if (!date || !title) {
+                alert("Proszę podać przynajmniej datę i tytuł!");
+                return;
+            }
+
+            const newItem = { date, emoji, title, desc };
+
+            if (editIndex === -1) {
+                // Dodawanie nowego
+                timelineData.unshift(newItem); 
+            } else {
+                // Edycja istniejącego
+                timelineData[editIndex] = newItem;
+            }
+
+            localStorage.setItem('mk_timeline', JSON.stringify(timelineData));
+            renderMainPage();
+            renderAdminLists();
+            cancelEditTimeline(); // Reset formularza
+        }
+
+        function editTimelineItem(index) {
+            const item = timelineData[index];
+            document.getElementById('new-tl-date').value = item.date;
+            document.getElementById('new-tl-emoji').value = item.emoji;
+            document.getElementById('new-tl-title').value = item.title;
+            document.getElementById('new-tl-desc').value = item.desc;
+            document.getElementById('edit-tl-index').value = index;
+
+            // Zmień UI formularza
+            document.getElementById('tl-form-title').innerText = "Edytuj wydarzenie";
+            document.getElementById('tl-save-btn').innerText = "Zapisz zmiany";
+            document.getElementById('tl-cancel-btn').classList.remove('hidden');
+        }
+
+        function cancelEditTimeline() {
+            document.getElementById('new-tl-date').value = '';
+            document.getElementById('new-tl-emoji').value = '';
+            document.getElementById('new-tl-title').value = '';
+            document.getElementById('new-tl-desc').value = '';
+            document.getElementById('edit-tl-index').value = '-1';
+
+            document.getElementById('tl-form-title').innerText = "Dodaj do Osi Czasu";
+            document.getElementById('tl-save-btn').innerText = "Dodaj wydarzenie";
+            document.getElementById('tl-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteTimelineItem(index) {
+            if (confirm("Czy na pewno chcesz usunąć to wydarzenie?")) {
+                timelineData.splice(index, 1);
+                localStorage.setItem('mk_timeline', JSON.stringify(timelineData));
+                renderMainPage();
+                renderAdminLists();
+                cancelEditTimeline();
+            }
+        }
+
+        // --- LOGIKA GALERII ---
+        function addGalleryImage() {
+            const url = document.getElementById('new-img-url').value;
+
+            if (!url) {
+                alert("Proszę wkleić link do zdjęcia!");
+                return;
+            }
+
+            galleryData.push(url);
+            localStorage.setItem('mk_gallery', JSON.stringify(galleryData));
+            renderMainPage();
+            renderAdminLists();
+
+            document.getElementById('new-img-url').value = '';
+        }
+
+        function deleteGalleryImage(index) {
+            if (confirm("Czy na pewno chcesz usunąć to zdjęcie z galerii?")) {
+                galleryData.splice(index, 1);
+                localStorage.setItem('mk_gallery', JSON.stringify(galleryData));
+                renderMainPage();
+                renderAdminLists();
+            }
+        }
+
+        function resetContent() {
+            if (confirm("Czy na pewno chcesz usunąć wszystkie dodane wpisy i zdjęcia? Wróci to do stanu początkowego.")) {
+                localStorage.removeItem('mk_timeline');
+                localStorage.removeItem('mk_gallery');
+                loadData();
+                cancelEditTimeline();
+            }
+        }
+
+        // Inicjalizacja przy starcie
+        loadData();
+        function updateLiveCounter() {
+            const seconds = Math.max(0, Math.floor((Date.now() - new Date(2026, 11, 18).getTime()) / 1000));
+            document.getElementById('live-counter').textContent = `${Math.floor(seconds/86400)} dni • ${Math.floor(seconds/3600)%24} godz. • ${Math.floor(seconds/60)%60} min • ${seconds%60} sek.`;
+            calculateDays();
+        }
+        updateLiveCounter(); setInterval(updateLiveCounter, 1000);
+    </script>
 </body>
 </html>
